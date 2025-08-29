@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  google-drive-agent:
+    build:
+      context: ./google-drive-agent
+      dockerfile: Dockerfile
+    volumes:
+      - ./google-drive-agent:/app
+      - /app/node_modules
+    ports:
+      - "8001:8001"
+    environment:
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - app-network
+
+networks:
+  app-network:
