@@ -45,7 +45,7 @@ Respond ONLY with a JSON object in this exact format:
 
         try {
             const response = await this.openai.chat.completions.create({
-                model: 'gpt-4',
+                model: 'gpt-4o-mini',
                 messages: [
                     { role: 'system', content: systemPrompt },
                     { 
@@ -62,10 +62,8 @@ Respond ONLY with a JSON object in this exact format:
                 throw new Error('No response from OpenAI');
             }
 
-            // Parse the JSON response
             const analysis: OpenAIAnalysis = JSON.parse(content);
             
-            // Validate the response
             if (!['read_file', 'create_file', 'no_action'].includes(analysis.action)) {
                 throw new Error('Invalid action in OpenAI response');
             }
@@ -73,7 +71,6 @@ Respond ONLY with a JSON object in this exact format:
             return analysis;
         } catch (error) {
             console.error('OpenAI analysis error:', error);
-            // Fallback analysis
             return {
                 action: 'no_action',
                 reasoning: `Failed to analyze prompt: ${error}`
@@ -90,7 +87,7 @@ For text files, provide plain text. For JSON files, provide valid JSON. For mark
 
         try {
             const response = await this.openai.chat.completions.create({
-                model: 'gpt-4',
+                model: 'gpt-4o-mini',
                 messages: [
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: prompt }
